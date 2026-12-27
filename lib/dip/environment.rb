@@ -5,7 +5,7 @@ require "pathname"
 module Dip
   class Environment
     VAR_REGEX = /\$\{?(?<var_name>[a-zA-Z_][a-zA-Z0-9_]*)\}?/.freeze
-    SPECIAL_VARS = %i[os work_dir_rel_path current_user].freeze
+    SPECIAL_VARS = %i[os root_dir work_dir_rel_path current_user].freeze
 
     attr_reader :vars
 
@@ -58,6 +58,10 @@ module Dip
 
     def find_os
       @dip_os ||= Gem::Platform.local.os
+    end
+
+    def find_root_dir
+      Dip.config.file_path.parent.expand_path.to_s
     end
 
     def find_work_dir_rel_path

@@ -42,6 +42,13 @@ describe Dip::Environment do
 
     it { is_expected.to eq "foo $BAR baz" }
 
+    context "with a relative path to the main config", :env do
+      let(:env) { {"DIP_FILE" => "../dip.yml"} }
+      let(:key) { "$DIP_ROOT_DIR/www" }
+
+      it { is_expected.to eq File.expand_path("../www") }
+    end
+
     context "when vars are provided" do
       let(:vars) { {"BAR" => "bar"} }
 
