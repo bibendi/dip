@@ -235,6 +235,10 @@ Not triggered by `dip down --all` (cross-project teardown), `dip ssh`, `dip infr
 
 Current OS name (e.g. `linux`, `darwin`, `freebsd`, and so on). Sometimes it may be useful to have one common `docker-compose.yml` and OS-dependent Compose configs.
 
+#### $DIP_ROOT_DIR
+
+The absolute path to the directory containing the main Dip configuration file. For example, use `$DIP_ROOT_DIR/www` to refer to the same directory from any subdirectory.
+
 #### $DIP_WORK_DIR_REL_PATH
 
 Relative path from the current directory to the nearest directory where a Dip's config is found. It is useful when you need to mount a specific local directory to a container along with ability to change its working dir. For example:
